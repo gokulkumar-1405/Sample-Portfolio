@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gokul Kumar - Resume</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Calibri', 'Segoe UI', Arial, sans-serif;
+            line-height: 1.7;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 40px 20px;
+        }
+        
+        .resume-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="rgba(255,255,255,0.1)" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+            opacity: 0.3;
+        }
+        
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            word-spacing: 8px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header .title {
+            font-size: 1.3rem;
+            font-weight: 400;
+            margin-bottom: 20px;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            font-size: 0.95rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .contact-info span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .contact-info a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 1.6rem;
+            color: #667eea;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: #764ba2;
+        }
+        
+        .summary {
+            color: #555;
+            line-height: 1.9;
+            text-align: justify;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8eef5 100%);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            font-size: 1.05rem;
+        }
+        
+        .education-item, .achievement-item {
+            margin-bottom: 20px;
+        }
+        
+        .education-item h3, .achievement-item h3 {
+            color: #2c3e50;
+            font-size: 1.15rem;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+        
+        .education-item .institution {
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 1.05rem;
+        }
+        
+        .education-item .details {
+            color: #666;
+            font-size: 0.95rem;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        
+        .skill-category {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 5px solid #667eea;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .skill-category:hover {
+            transform: translateX(8px) translateY(-3px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+            border-left-color: #764ba2;
+        }
+        
+        .skill-category h4 {
+            color: #667eea;
+            margin-bottom: 12px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .skill-category h4::before {
+            content: "⚡";
+            font-size: 1.2rem;
+        }
+        
+        .skill-category ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .skill-category li {
+            padding: 5px 0;
+            color: #555;
+            position: relative;
+            padding-left: 20px;
+        }
+        
+        .skill-category li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        .achievement-item {
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .achievement-item:before {
+            content: "🏆";
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+        
+        .achievement-item p {
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        .certifications {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+        
+        .cert-item {
+            padding: 12px 15px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-left: 4px solid #667eea;
+            color: #555;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .cert-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 3px 10px rgba(102, 126, 234, 0.2);
+        }
+        
+        .personal-info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        
+        .info-item {
+            color: #555;
+        }
+        
+        .info-item strong {
+            color: #0a0e27;
+            display: inline-block;
+            min-width: 120px;
+        }
+        
+        @media print {
+            body {
+                padding: 20px;
+            }
+            
+            .no-print {
+                display: none;
+            }
+        }
+        
+        .download-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 14px 28px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1rem;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+        }
+        
+        .download-btn:active {
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body>
+    <button class="download-btn no-print" onclick="window.print()">📄 Download PDF</button>
+    
+    <div class="resume-container">
+        <div class="header">
+            <h1>GOKULKUMAR P</h1>
+            <div class="title">Cyber Security Enthusiast • Web Developer • AI Explorer</div>
+            <div class="contact-info">
+                <span>📧 gokulkumar1406@gmail.com</span>
+                <span>📱 +91 93631 35589</span>
+                <span>📍 Melmaruvathur, Tamil Nadu</span>
+                <span><a href="https://www.linkedin.com/in/gokulkumar-p-893a36378" target="_blank">LinkedIn Profile</a></span>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="section">
+        <h2 class="section-title">Professional Summary</h2>
+        <p class="summary">
+            Passionate and dedicated Computer Science student with a strong foundation in web development, cybersecurity, 
+            and artificial intelligence. Proven track record of excellence in hackathons and technical competitions. 
+            Fast learner with excellent teamwork and leadership skills, motivated toward innovation and continuous 
+            self-improvement. Seeking opportunities to apply technical expertise and creative problem-solving skills 
+            in challenging projects.
+        </p>
+    </div>
+    
+    <div class="section">
+        <h2 class="section-title">Education</h2>
+        
+        <div class="education-item">
+            <h3>Bachelor of Engineering - Computer Science</h3>
+            <div class="institution">Adhiparasakthi Engineering College, Melmaruvathur</div>
+            <div class="details">
+                <strong>CGPA:</strong> 8.45/10 (Current) | <strong>Expected Graduation:</strong> 2026
+            </div>
+            <div class="details" style="margin-top: 5px;">
+                <strong>Semester Performance:</strong> Sem 1: 8.22 | Sem 2: 7.99 | Sem 3: 8.50 | Sem 4: 8.58
+            </div>
+        </div>
+        
+        <div class="education-item">
+            <h3>Higher Secondary Education (12th Grade)</h3>
+            <div class="institution">Crescent Matriculation Higher Secondary School, Cheyyur</div>
+            <div class="details">
+                <strong>Marks:</strong> 440/600 | <strong>Cutoff:</strong> 143.5
+            </div>
+        </div>
+        
+        <div class="education-item">
+            <h3>Secondary Education (10th Grade)</h3>
+            <div class="institution">Crescent Matriculation Higher Secondary School, Cheyyur</div>
+            <div class="details">
+                <strong>Status:</strong> Passed All Subjects (Forma Batch)
+            </div>
+        </div>
+    </div>
+    
+    <div class="section">
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="skills-grid">
+            <div class="skill-category">
+                <h4>Cyber Security</h4>
+                <ul>
+                    <li>Network Security</li>
+                    <li>Ethical Hacking</li>
+                    <li>Penetration Testing</li>
+                    <li>Vulnerability Assessment</li>
+                    <li>Wireshark, Metasploit, Burp Suite</li>
+                </ul>
+            </div>
+            
+            <div class="skill-category">
+                <h4>Web Development</h4>
+                <ul>
+                    <li>HTML5, CSS3, JavaScript</li>
+                    <li>React.js, Node.js</li>
+                    <li>Responsive Design</li>
+                    <li>Modern UI/UX Principles</li>
+                </ul>
+            </div>
+            
+            <div class="skill-category">
+                <h4>AI & Machine Learning</h4>
+                <ul>
+                    <li>Python</li>
+                </ul>
+            </div>
+            
+            <div class="skill-category">
+                <h4>Database & Tools</h4>
+                <ul>
+                    <li>MongoDB, MySQL</li>
+                    <li>PostgreSQL</li>
+                    <li>Git & Version Control</li>
+                    <li>Cybersecurity Tools</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="section">
+        <h2 class="section-title">Achievements & Recognition</h2>
+        
+        <div class="achievement-item">
+            <h3>AWS PartyRock Hackathon 2025</h3>
+            <p>Selected in <strong>Top 20 teams</strong> out of numerous participants with an innovative project 
+            showcasing problem-solving and technical excellence in cloud computing and AI integration.</p>
+        </div>
+        
+        <div class="achievement-item">
+            <h3>Smart India Hackathon (SIH) 2025</h3>
+            <p>Reached <strong>Top 15 out of 45 teams</strong> with an innovative project demonstrating 
+            exceptional problem-solving capabilities and technical proficiency.</p>
+        </div>
+        
+        <div class="achievement-item">
+            <h3>Technical Workshops & Seminars</h3>
+            <p>Actively participated in numerous technical workshops covering Cybersecurity, AI, Web Development, 
+            and IoT to stay updated with industry trends and enhance technical skills.</p>
+        </div>
+    </div>
+    
+    <div class="section">
+        <h2 class="section-title">Certifications</h2>
+        <div class="certifications">
+            <div class="cert-item">✓ Artificial Intelligence</div>
+            <div class="cert-item">✓ Web Technologies</div>
+            <div class="cert-item">✓ Cybersecurity Fundamentals</div>
+        </div>
+        <p style="margin-top: 10px; color: #666; font-size: 0.9rem; font-style: italic;">
+            All certificates available on LinkedIn profile
+        </p>
+    </div>
+    
+    <div class="section">
+        <h2 class="section-title">Personal Information</h2>
+        <div class="personal-info">
+            <div class="info-item"><strong>Age:</strong> 20 years</div>
+            <div class="info-item"><strong>Birthplace:</strong> Melmaruvathur, Tamil Nadu</div>
+            <div class="info-item"><strong>Languages:</strong> Tamil, English</div>
+            <div class="info-item"><strong>Interests:</strong> Cricket, Reading, Music</div>
+        </div>
+    </div>
+    
+    <div class="section">
+        <h2 class="section-title">Strengths</h2>
+        <ul style="list-style: none; padding-left: 0;">
+            <li style="padding: 8px 0; color: #555; position: relative; padding-left: 25px;">
+                <span style="position: absolute; left: 0; color: #00d9ff;">▸</span>
+                Fast learner and highly adaptable to new technologies and environments
+            </li>
+            <li style="padding: 8px 0; color: #555; position: relative; padding-left: 25px;">
+                <span style="position: absolute; left: 0; color: #00d9ff;">▸</span>
+                Excellent teamwork and leadership skills with proven collaboration experience
+            </li>
+            <li style="padding: 8px 0; color: #555; position: relative; padding-left: 25px;">
+                <span style="position: absolute; left: 0; color: #00d9ff;">▸</span>
+                Highly motivated toward innovation, continuous learning, and self-improvement
+            </li>
+        </ul>
+    </div>
+    
+    <div style="margin-top: 40px; padding-top: 20px; border-top: 3px solid #667eea; text-align: center; color: #666;">
+        <p style="font-size: 1.1rem; color: #667eea; font-style: italic; font-weight: 600;">
+            "Building the future, one innovation at a time."
+        </p>
+    </div>
+        </div>
+    </div>
+</body>
+</html>
